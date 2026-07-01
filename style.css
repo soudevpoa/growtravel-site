@@ -24,7 +24,7 @@ header nav p {
     cursor: pointer;
 }
 
-/* Responsividade */
+/* Responsividade do menu */
 @media (max-width: 768px) {
     header nav {
         flex-direction: column; /* menu vira coluna */
@@ -50,7 +50,6 @@ header nav p {
         cursor: pointer;
         display: block;
     }
-
 }
 
 /* Seção inicial */
@@ -83,6 +82,11 @@ header nav p {
     font-size: 16px;
     cursor: pointer;
     border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.home button:hover {
+    background-color: #005fa3; /* tom mais escuro no hover */
 }
 
 /* Seção Quem Somos */
@@ -123,10 +127,86 @@ hr {
     border: none;
     border-top: 1px solid #ccc;
     margin: 20px 0;
-
 }
 
 footer p {
     font-size: 14px;
     color: gray;
+}
+
+/* Seção Planos */
+.planos {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.planos h2 {
+    font-size: 28px;
+    color: #0077cc;
+    margin-bottom: 20px;
+}
+
+.planos table {
+    width: 80%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.planos th, .planos td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+.planos th {
+    background-color: #0077cc;
+    color: white;
+}
+
+.planos tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Responsividade da tabela */
+@media (max-width: 768px) {
+    .planos table, 
+    .planos thead, 
+    .planos tbody, 
+    .planos th, 
+    .planos td, 
+    .planos tr {
+        display: block;
+        width: 100%;
+    }
+
+    .planos thead {
+        display: none; /* esconde cabeçalho em telas pequenas */
+    }
+
+    .planos tr {
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        background-color: #fff;
+    }
+
+    .planos td {
+        text-align: left;
+        padding: 10px;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .planos td span {
+        display: inline; /* mantém ícones visíveis */
+        margin-left: 5px;
+    }
+
+    .planos td::before {
+        content: attr(data-label); /* usa atributo para indicar título */
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        color: #0077cc;
+    }
 }
