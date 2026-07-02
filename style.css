@@ -14,8 +14,9 @@ header {
 
 header nav {
     display: flex;
-    justify-content: flex-start;
-    gap: 45px;
+    justify-content: flex-start; /* força alinhamento à esquerda */
+    gap: 45px; /* controla o espaçamento entre os itens */
+    align-items: center;
 }
 
 header nav p {
@@ -23,6 +24,39 @@ header nav p {
     font-weight: bold;
     cursor: pointer;
 }
+
+header nav p {
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+header nav p:hover {
+    color: #ffcc00;       /* cor diferente */
+    text-decoration: underline; /* sublinhado */
+    font-weight: bolder;  /* fonte mais forte */
+    cursor: pointer;      /* mantém cursor */
+}
+
+
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    z-index: 1000;
+}
+
+.whatsapp-btn img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
 
 /* Responsividade do menu */
 @media (max-width: 768px) {
@@ -54,19 +88,27 @@ header nav p {
 
 /* Seção inicial */
 .home {
-    text-align: center;
+    display: flex;
+    justify-content: center;   /* centraliza o conjunto */
+    align-items: center;
+    gap: 40px;                 /* espaço entre texto e imagem */
     padding: 40px 20px;
+    flex-direction: row-reverse; /* inverte ordem: imagem à direita */
 }
 
 .home img {
-    width: 400px;
-    margin-bottom: 20px;
+    max-width: 400px;
+    flex-shrink: 0;
 }
-
 .home h2 {
     font-size: 32px;
     color: #0077cc;
     margin-bottom: 10px;
+}
+
+.home div {
+    max-width: 500px;
+    text-align: left; /* título, parágrafo e botão alinhados à esquerda */
 }
 
 .home p {
@@ -89,17 +131,23 @@ header nav p {
     background-color: #005fa3; /* tom mais escuro no hover */
 }
 
-/* Seção Quem Somos */
 .quem-somos {
+    display: flex;
+    justify-content: center; /* centraliza imagem + texto */
+    align-items: flex-start;
+    gap: 30px;               /* controla espaço entre imagem e texto */
     padding: 40px 20px;
-    text-align: center;
 }
 
 .quem-somos img {
-    width: 400px;
-    margin-bottom: 20px;
+    max-width: 350px;
+    flex-shrink: 0;
 }
 
+.quem-somos div {
+    max-width: 600px;
+    text-align: justify;
+}
 .quem-somos h2 {
     font-size: 28px;
     color: #0077cc;
@@ -117,10 +165,11 @@ header nav p {
 
 /* Rodapé */
 footer {
-    background-color: #f0f0f0;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     padding: 15px;
-    margin-top: 30px;
+    background-color: #f0f0f0;
 }
 
 hr {
@@ -136,10 +185,10 @@ footer p {
 
 /* Seção Planos */
 .planos {
-    padding: 40px 20px;
     text-align: center;
+    margin: 40px auto;
+    max-width: 800px; /* reduz largura da tabela */
 }
-
 .planos h2 {
     font-size: 28px;
     color: #0077cc;
@@ -147,16 +196,13 @@ footer p {
 }
 
 .planos table {
-    width: 80%;
-    margin: 0 auto;
+    width: 100%;
     border-collapse: collapse;
-    font-size: 16px;
 }
 
 .planos th, .planos td {
+    padding: 10px;
     border: 1px solid #ccc;
-    padding: 12px;
-    text-align: center;
 }
 
 .planos th {
